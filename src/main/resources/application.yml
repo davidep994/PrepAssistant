@@ -1,0 +1,33 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: PrepAssistant
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/prepassistant_db
+    username: prepuser
+    password: preppassword
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  docker:
+    compose:
+      enabled: true
+      lifecycle-management: start-and-stop
+      file: compose.yaml
+
+  # SECCIÓN AI CORREGIDA:
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.2 # Ahora sí lo leerá correctamente
+          num-predict: 500
+          temperature: 0.7
